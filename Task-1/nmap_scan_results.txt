@@ -1,0 +1,83 @@
+NMAP NETWORK SCAN RESULTS
+========================================
+
+1. SCAN ENVIRONMENT
+----------------------------------------
+Operating System: Kali Linux
+Virtualization: Oracle VirtualBox
+Nmap Version: 7.991
+Target IP: 127.0.0.1 (Localhost)
+
+All scans were performed against the local virtual machine.
+
+2. BASIC SCAN
+----------------------------------------
+Command:
+nmap 127.0.0.1
+
+Initial scan result, before starting the temporary HTTP server:
+
+Host: localhost (127.0.0.1)
+Host Status: Up
+Scanned Ports: 1000 TCP ports
+Open Ports: None
+Closed Ports: 1000
+
+This initial scan showed that all 1000 scanned TCP ports were closed.
+
+3. SERVICE VERSION DETECTION
+----------------------------------------
+Command:
+nmap -sV -p 8000 127.0.0.1
+
+Result:
+
+PORT     STATE  SERVICE  VERSION
+8000/tcp open   http     SimpleHTTPServer 0.6 (Python 3.14.7)
+
+Finding:
+Port 8000/TCP was open and running a Python HTTP server.
+
+4. OS DETECTION
+----------------------------------------
+Command:
+sudo nmap -O 127.0.0.1
+
+Result:
+Host is up.
+999 closed TCP ports.
+8000/tcp open http-alt
+
+OS Detection:
+No exact OS matches for host.
+
+Finding:
+Nmap attempted operating system detection but could not identify an exact OS match.
+
+5. OPEN PORT AND SECURITY ANALYSIS
+----------------------------------------
+
+Port: 8000/TCP
+Service: HTTP
+Version: SimpleHTTPServer 0.6 (Python 3.14.7)
+
+Purpose:
+The HTTP server provides access to web pages and files through the HTTP protocol.
+
+Security Risk:
+The Python HTTP server is intended for simple testing and development, not production use. If exposed to a network, it may allow other devices to access files in its serving directory.
+
+Risk Assessment:
+Low in this test environment because the server was bound to 127.0.0.1, making it accessible only from the local machine.
+
+6. CONCLUSION
+----------------------------------------
+The scan identified a temporary HTTP service running on TCP port 8000.
+
+The initial basic scan, performed before starting the test server, found all 1000 scanned TCP ports closed.
+
+Service detection successfully identified the Python HTTP server. OS detection was inconclusive.
+
+The test server was stopped after completing the scans.
+
+All testing was performed on a locally owned virtual machine for educational purposes.
