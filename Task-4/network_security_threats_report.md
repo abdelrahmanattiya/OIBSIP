@@ -1,8 +1,9 @@
 # Common Network Security Threats
+### Research Report | Cyber Security Internship
 
 ## 1. Introduction
 
-Network security is essential for protecting organizations, individuals, and digital services from unauthorized access, data theft, and service disruption. As businesses increasingly depend on internet-connected systems, cyber threats continue to evolve in complexity and scale. Network attacks can affect the confidentiality, integrity, and availability of information, potentially causing financial losses, reputational damage, and operational downtime. Understanding common network security threats and implementing effective mitigation strategies are therefore important responsibilities for every network administrator.
+Network security plays a critical role in protecting organizations, individuals, and digital services from cyberattacks. As businesses increasingly depend on interconnected systems and internet-based services, network threats continue to evolve in complexity and impact. These attacks can compromise the confidentiality, integrity, and availability of information, resulting in financial losses, service disruption, data theft, and reputational damage. Understanding common network security threats, how they operate, and how to mitigate them is essential for network administrators and cybersecurity professionals. This report examines four major network threats: DoS/DDoS attacks, Man-in-the-Middle attacks, IP Spoofing, and DNS Poisoning/Spoofing.
 
 ---
 
@@ -10,25 +11,27 @@ Network security is essential for protecting organizations, individuals, and dig
 
 ### 2.1 How the Attack Works
 
-A Denial of Service (DoS) attack attempts to make a network service or system unavailable by overwhelming it with excessive traffic or requests.
+A Denial of Service (DoS) attack attempts to make a network service, server, or application unavailable by overwhelming it with excessive traffic or requests.
 
-A Distributed Denial of Service (DDoS) attack uses multiple compromised devices, often called a botnet, to generate traffic against a single target simultaneously.
+A Distributed Denial of Service (DDoS) attack uses multiple sources, often compromised devices forming a botnet, to generate traffic against a target simultaneously.
 
-Common types include:
+The main categories include:
 
 - **Volumetric Attacks:** Consume available network bandwidth with large amounts of traffic.
 - **Protocol Attacks:** Exploit weaknesses in network protocols or connection-handling mechanisms.
 - **Application-Layer Attacks:** Overload web applications by sending large numbers of seemingly legitimate requests.
 
-### 2.2 Real-World Example
+The main objective is to prevent legitimate users from accessing the targeted service.
 
-**GitHub DDoS Attack (February 2018)**
+### 2.2 Real-World Example: GitHub DDoS Attack (2018)
 
 On February 28, 2018, GitHub experienced a major DDoS attack that temporarily affected the availability of its website.
 
-The attack used Memcached amplification, in which publicly accessible Memcached servers generated much larger responses than the original requests.
+The attack used Memcached amplification. Attackers abused publicly accessible Memcached servers to generate large responses directed toward GitHub.
 
-GitHub worked with its mitigation provider to restore service and reduce the impact of the attack.
+The technique involved IP address spoofing, allowing the attackers to make the servers send their responses to the victim's IP address.
+
+GitHub worked with its mitigation provider to redirect and filter malicious traffic and restore service.
 
 ### 2.3 Potential Impact
 
@@ -40,11 +43,11 @@ GitHub worked with its mitigation provider to restore service and reduce the imp
 
 ### 2.4 Mitigation Strategies
 
-1. **DDoS Protection Services:** Use specialized services such as cloud-based DDoS protection to detect and filter malicious traffic before it reaches the network.
+1. **DDoS Protection Services:** Use specialized cloud-based DDoS protection services to detect and filter malicious traffic before it reaches the organization's infrastructure.
 
 2. **Rate Limiting and Traffic Filtering:** Configure firewalls, routers, and load balancers to limit excessive requests and filter suspicious traffic.
 
-3. **Network Monitoring and Incident Response:** Monitor traffic patterns, establish normal traffic baselines, and prepare an incident response plan to detect and respond to attacks quickly.
+3. **Network Monitoring and Incident Response:** Monitor traffic patterns, establish normal traffic baselines, and maintain an incident response plan to detect and respond to attacks quickly.
 
 ---
 
@@ -52,26 +55,24 @@ GitHub worked with its mitigation provider to restore service and reduce the imp
 
 ### 3.1 How the Attack Works
 
-A Man-in-the-Middle attack occurs when an attacker secretly positions themselves between two communicating parties.
+A Man-in-the-Middle (MITM) attack occurs when an attacker positions themselves between two communicating parties and intercepts their communication without their knowledge.
 
-The attacker intercepts communication and may read, modify, or redirect the exchanged information without the victims realizing it.
+The attacker may monitor, capture, modify, or redirect the exchanged information.
 
-Common MITM techniques include:
+Common techniques include:
 
-- ARP Spoofing.
-- DNS Spoofing.
-- Rogue Wi-Fi Access Points.
-- SSL/TLS Downgrade Attacks.
+- **ARP Spoofing:** Sending forged ARP messages to associate the attacker's MAC address with another device's IP address.
+- **DNS Spoofing:** Providing false DNS information to redirect users to malicious destinations.
+- **Rogue Wi-Fi Access Points:** Creating fake wireless networks to intercept users' traffic.
+- **SSL/TLS Downgrade Attacks:** Attempting to force communication to use weaker security settings.
 
-### 3.2 Real-World Example
-
-**DigiNotar Certificate Attack (2011)**
+### 3.2 Real-World Example: DigiNotar Certificate Attack (2011)
 
 In 2011, a fraudulent digital certificate issued through the compromised DigiNotar Certificate Authority was used in attempted Man-in-the-Middle attacks against Google users, primarily in Iran.
 
-The fraudulent certificate allowed attackers to impersonate Google services and potentially intercept encrypted communications.
+The fraudulent certificate could allow an attacker to impersonate Google services and intercept communications that users believed were secure.
 
-Google and other browser providers responded by blocking trust in the compromised certificate authority.
+Google and other browser providers responded by rejecting trust in the compromised certificate authority and protecting users against the fraudulent certificate.
 
 ### 3.3 Potential Impact
 
@@ -97,24 +98,26 @@ Google and other browser providers responded by blocking trust in the compromise
 
 IP Spoofing is a technique in which an attacker modifies the source IP address in network packets to make them appear as if they originated from another device or network.
 
-This technique can be used to hide the attacker's identity, impersonate trusted systems, bypass weak IP-based access controls, or support other attacks such as DDoS.
+This technique can be used to hide the attacker's actual source, impersonate trusted systems, bypass weak IP-based access controls, or support other attacks such as reflection and amplification DDoS attacks.
 
-IP Spoofing is particularly effective in attacks that do not require a complete two-way communication session.
+IP Spoofing is particularly useful in attacks that do not require a complete two-way communication session.
 
-### 4.2 Real-World Example
+### 4.2 Real-World Example: IP Spoofing in the GitHub DDoS Attack (2018)
 
-**GitHub Memcached DDoS Attack (2018)**
+The 2018 DDoS attack against GitHub is also an example of how IP Spoofing can support a larger network attack.
 
-The 2018 DDoS attack against GitHub used Memcached amplification.
+Attackers sent requests to exposed Memcached servers using forged source IP addresses.
 
-A key part of this technique involved IP address spoofing. Attackers forged the source IP address in requests sent to exposed Memcached servers, making the servers send their large responses to the victim instead.
+The servers then sent their much larger responses to GitHub instead of the original request source.
 
-This demonstrates how IP spoofing can be used as part of a larger network attack.
+This technique is known as a reflection and amplification attack. It demonstrates how IP Spoofing can be used to redirect unwanted traffic toward a victim and increase the impact of a DDoS attack.
+
+**Important:** IP Spoofing was one component of the DDoS technique, not a separate attack incident.
 
 ### 4.3 Potential Impact
 
 - Hiding the real source of malicious traffic.
-- Bypassing weak IP-based authentication controls.
+- Bypassing weak IP-based access controls.
 - Supporting reflection and amplification DDoS attacks.
 - Impersonating trusted network devices.
 - Making incident investigation and traffic tracing more difficult.
@@ -123,7 +126,7 @@ This demonstrates how IP spoofing can be used as part of a larger network attack
 
 1. **Ingress and Egress Filtering:** Configure routers and firewalls to reject packets with source IP addresses that are not valid for the network from which they originate.
 
-2. **Implement BCP 38:** Apply network ingress filtering based on the Best Current Practice 38 recommendations to reduce the transmission of packets with forged source addresses.
+2. **Implement BCP 38:** Apply network ingress filtering based on Best Current Practice 38 recommendations to reduce the transmission of packets with forged source addresses.
 
 3. **Use Strong Authentication:** Do not rely only on source IP addresses for authentication. Use secure authentication mechanisms and encrypted protocols.
 
@@ -133,25 +136,27 @@ This demonstrates how IP spoofing can be used as part of a larger network attack
 
 ### 5.1 How the Attack Works
 
-The Domain Name System (DNS) translates human-readable domain names into IP addresses.
+The Domain Name System (DNS) translates human-readable domain names into IP addresses, allowing users to access websites and online services.
 
 DNS Poisoning, also known as DNS Cache Poisoning, occurs when an attacker injects false DNS information into a DNS resolver's cache.
 
 As a result, users may be redirected to malicious websites instead of legitimate destinations.
 
-DNS Spoofing can also involve providing forged DNS responses or modifying DNS records to redirect traffic.
+DNS Spoofing is a broader term that can include providing forged DNS responses or manipulating DNS information to redirect network traffic.
 
-### 5.2 Real-World Example
+Attackers may also compromise DNS management accounts and modify legitimate DNS records, such as A, MX, and NS records.
 
-**DNS Infrastructure Tampering Campaign (2018–2019)**
+### 5.2 Real-World Example: DNS Infrastructure Tampering Campaign (2018–2019)
 
-CISA reported malicious activity targeting DNS infrastructure beginning in late 2018.
+In late 2018, cybersecurity organizations identified increased malicious activity targeting DNS infrastructure.
 
-Attackers compromised accounts that could modify DNS records and changed records such as A, MX, and NS records.
+According to the Cybersecurity and Infrastructure Security Agency (CISA), attackers compromised accounts that could modify DNS records.
 
-This allowed attackers to redirect legitimate web and email traffic through infrastructure they controlled, creating opportunities to intercept or manipulate communications.
+They changed records such as Address (A), Mail Exchanger (MX), and Name Server (NS) records to redirect legitimate web and email traffic through attacker-controlled infrastructure.
 
-CISA issued guidance encouraging organizations to review DNS records, secure DNS accounts, and monitor changes.
+This activity created opportunities to intercept or manipulate communications.
+
+CISA issued guidance recommending that organizations review DNS records, secure DNS accounts, enable Multi-Factor Authentication, and monitor certificate transparency logs.
 
 ### 5.3 Potential Impact
 
@@ -163,11 +168,11 @@ CISA issued guidance encouraging organizations to review DNS records, secure DNS
 
 ### 5.4 Mitigation Strategies
 
-1. **Implement DNSSEC:** Use Domain Name System Security Extensions to provide cryptographic authentication and integrity for DNS data.
+1. **Implement DNSSEC:** Use Domain Name System Security Extensions to provide cryptographic authentication and integrity for DNS data and help prevent forged DNS responses.
 
 2. **Secure DNS Management Accounts:** Enable Multi-Factor Authentication (MFA), use strong passwords, and restrict access to DNS management accounts.
 
-3. **Monitor DNS Records:** Regularly review DNS configurations, monitor unexpected record changes, and use certificate transparency monitoring to identify suspicious certificates associated with organizational domains.
+3. **Monitor DNS Records:** Regularly review DNS configurations, monitor unexpected record changes, and use Certificate Transparency monitoring to identify suspicious certificates associated with organizational domains.
 
 ---
 
@@ -202,18 +207,23 @@ Understanding these threats and applying appropriate mitigation strategies helps
 
 ## 8. References
 
-1. **Cybersecurity and Infrastructure Security Agency (CISA).** *Understanding and Responding to Distributed Denial of Service (DDoS) Attacks.*
+1. **GitHub (2018).** February 28th DDoS Incident Report.  
+   https://blog.github.com/news-insights/company-news/ddos-incident-report/
 
-2. **GitHub.** *February 28th DDoS Incident Report.* March 1, 2018.
+2. **Google Security Blog (2011).** An Update on Attempted Man-in-the-Middle Attacks.  
+   https://security.googleblog.com/2011/08/update-on-attempted-man-in-middle.html
 
-3. **MITRE ATT&CK.** *Adversary-in-the-Middle (T1557).*
+3. **MITRE ATT&CK.** Adversary-in-the-Middle (T1557).  
+   https://attack.mitre.org/techniques/T1557/
 
-4. **Google Security Blog.** *An Update on Attempted Man-in-the-Middle Attacks.* August 29, 2011.
+4. **Cybersecurity and Infrastructure Security Agency (CISA).** Mitigate DNS Infrastructure Tampering.  
+   https://www.cisa.gov/sites/default/files/publications/CISAInsights-Cyber-MitigateDNSInfrastructureTampering_S508C.pdf
 
-5. **National Institute of Standards and Technology (NIST).** *Advanced DDoS Mitigation Techniques.*
+5. **National Institute of Standards and Technology (NIST, 2026).** Secure Domain Name System (DNS) Deployment Guide, Special Publication 800-81 Revision 3.  
+   https://csrc.nist.gov/pubs/sp/800/81/r3/final
 
-6. **Cybersecurity and Infrastructure Security Agency (CISA).** *Mitigate DNS Infrastructure Tampering.*
+6. **NIST.** Digital Identity Guidelines and Cybersecurity Publications.  
+   https://www.nist.gov/cybersecurity
 
-7. **Canadian Centre for Cyber Security.** *Domain Name System (DNS) Tampering.*
-
-8. **NIST.** *Special Publication 800-61: Computer Security Incident Handling Guide.*
+7. **MITRE ATT&CK.** Enterprise ATT&CK Knowledge Base.  
+   https://attack.mitre.org/
