@@ -45,7 +45,13 @@ The output confirmed that UFW was active and all four firewall rules were applie
 
 ## 7. Testing
 
-An external connection test to port 8080 is still pending. It will be performed from another device on the same private network to verify that incoming traffic is blocked.
+The firewall was tested from a Windows host on the same private network.
+
+A Python HTTP server was started on Kali Linux using port 8080:
+
+```bash
+python3 -m http.server 8080 --bind 192.168.1.198
+```
 
 ## 8. Security Notes
 
