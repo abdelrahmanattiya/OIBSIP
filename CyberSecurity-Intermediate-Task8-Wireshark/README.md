@@ -1,246 +1,160 @@
+# Task 8: Capture Network Traffic with Wireshark
 
-Task 8: Capture and Analyze Network Traffic with Wireshark
+## Objective
+The objective of this task is to capture live network traffic using Wireshark, apply display filters, analyze different network protocols, and identify potential security risks in unencrypted communication.
 
-1. Objective
+## Tools & Technologies
+- Kali Linux
+- Wireshark 4.6.6
+- Windows
+- Oracle VirtualBox
+- Python HTTP Server
 
-The objective of this task is to capture and analyze live network traffic using Wireshark.
+## Lab Environment
+The experiment was performed in a controlled virtual lab environment.
 
-The task focuses on identifying network protocols, analyzing packet contents, understanding TCP communication, and observing potential security risks related to unencrypted traffic.
+| Component | Details |
+|---|---|
+| Attacker / Client Machine | Windows |
+| Server Machine | Kali Linux |
+| Network Interface | eth0 |
+| Kali Linux IP | 192.168.1.198 |
+| Windows IP | 192.168.1.192 |
+| HTTP Server Port | 8000 |
 
-2. Tools and Technologies
+## 1. Live Traffic Capture
+Wireshark was used to capture live network traffic through the `eth0` interface.
 
-Wireshark 4.6.6
+A capture session was started while generating network traffic between the Windows host and Kali Linux virtual machine.
 
-Kali Linux
+## 2. HTTP Traffic Analysis
 
-Windows
+A Python HTTP server was started on Kali Linux:
 
-Oracle VirtualBox
-
-Python HTTP Server
-
-nslookup
-
-3. Lab Environment
-
-The practical experiment was performed using Kali Linux running inside VirtualBox and a Windows host machine.
-
-Component
-
-Details
-
-Linux System
-
-Kali Linux
-
-Host System
-
-Windows
-
-Network Interface
-
-eth0
-
-Kali Linux IP
-
-192.168.1.198
-
-Windows IP
-
-192.168.1.192
-
-HTTP Server Port
-
-8000
-
-All traffic was generated within my own lab environment.
-
-4. Network Traffic Capture
-
-Wireshark was used to capture live network packets through the eth0 interface.
-
-The capture included different types of network traffic, including HTTP, DNS, and TCP.
-
-The following display filters were used:
-
-Protocol
-
-Wireshark Display Filter
-
-HTTP
-
-http
-
-DNS
-
-dns
-
-TCP
-
-tcp
-
-The captured traffic was saved as:
-
-wireshark_capture.pcap
-
-5. HTTP Traffic Analysis
-
-A local Python HTTP server was created on Kali Linux using the following command:
-
+```bash
 python3 -m http.server 8000 --bind 192.168.1.198
+```
 
-The server was accessed from the Windows machine using:
+The server was accessed from Windows using:
 
+```text
 http://192.168.1.198:8000
+```
 
-The HTTP display filter was applied in Wireshark to identify HTTP requests.
+Wireshark was used to inspect the HTTP traffic.
 
-The captured traffic included HTTP GET requests.
+**Display Filter:**
+```text
+http
+```
 
-The following information was observed:
+The captured HTTP request included:
+- GET request method
+- Host information
+- HTTP headers
+- User-Agent information
 
-Source and destination IP addresses.
+### Security Observation
+HTTP transmits data without encryption. This means that information such as request headers and page content may be visible to anyone able to capture the traffic.
 
-Source and destination ports.
+Sensitive information should never be transmitted over unencrypted HTTP.
 
-HTTP request method (GET).
+## 3. DNS Traffic Analysis
 
-Host header.
+DNS traffic was generated using:
 
-User-Agent information.
-
-Security Observation
-
-HTTP traffic is transmitted without encryption. This means that information such as request headers and page contents may be visible to anyone who can capture the network traffic.
-
-6. DNS Traffic Analysis
-
-DNS traffic was generated using the nslookup command.
-
-The following commands were executed:
-
+```bash
 nslookup example.com
 nslookup google.com
+```
 
-The dns display filter was then applied in Wireshark.
+**Display Filter:**
+```text
+dns
+```
 
-The captured packets showed DNS queries and DNS responses.
+The captured packets showed DNS queries and responses.
 
-DNS Record Types
+DNS translates domain names into IP addresses. For example, an A record is used to retrieve an IPv4 address associated with a domain name.
 
-A Record: Maps a domain name to an IPv4 address.
+## 4. TCP Three-Way Handshake
 
-AAAA Record: Maps a domain name to an IPv6 address.
+TCP traffic was inspected using:
 
-MX Record: Identifies mail servers associated with a domain.
-
-CNAME Record: Maps an alias to another domain name.
-
-During the analysis, DNS queries and responses were identified, demonstrating how DNS helps devices resolve domain names into IP addresses.
-
-7. TCP Three-Way Handshake Analysis
-
-TCP traffic was analyzed using the following display filter:
-
+**Display Filter:**
+```text
 tcp
+```
 
-A TCP connection was identified through its Three-Way Handshake.
+The TCP three-way handshake consists of three steps:
 
-The handshake consists of three steps:
+1. **SYN:** The client requests to establish a connection.
+2. **SYN-ACK:** The server acknowledges the request.
+3. **ACK:** The client confirms the connection.
 
-1. SYN
+After these three steps, the TCP connection is established and data transfer can begin.
 
-The client sends a SYN packet to request a TCP connection.
+## 5. HTTP vs HTTPS
 
-2. SYN-ACK
+| HTTP | HTTPS |
+|---|---|
+| Data is transmitted without encryption. | Data is encrypted using TLS. |
+| Traffic can be inspected in readable form. | Application data is protected from ordinary packet inspection. |
+| Less secure for sensitive information. | Provides confidentiality and helps protect data integrity. |
 
-The server responds with a SYN-ACK packet to acknowledge the request.
+HTTPS helps prevent attackers from reading or modifying application data during transmission.
 
-3. ACK
+## 6. Security Observations
 
-The client sends an ACK packet to confirm the connection.
+During the experiment, the following observations were made:
 
-After these three steps, the TCP connection is established and data transmission can begin.
+- HTTP requests can expose readable information such as request methods and headers.
+- DNS queries reveal the domain names being requested.
+- TCP uses a three-way handshake before establishing a connection.
+- Wireshark provides useful visibility into network communication and troubleshooting.
+- Encryption is important for protecting sensitive information during transmission.
 
-8. HTTP vs HTTPS: Security Comparison
+## 7. Glossary
 
-HTTP
+| Term | Definition |
+|---|---|
+| Packet | A small unit of data transmitted across a network. |
+| Protocol | A set of rules that governs communication between network devices. |
+| Port | A logical communication endpoint used to identify a service or application. |
+| Payload | The actual data carried inside a network packet. |
+| Handshake | The process used by two devices to establish a communication connection. |
 
-Does not encrypt transmitted data.
+## 8. Screenshots
 
-Information can be visible when network traffic is captured.
+The `screenshots` folder contains evidence of the practical work:
 
-Vulnerable to eavesdropping.
+| Screenshot | Description |
+|---|---|
+| 01-http-traffic.png | Captured HTTP traffic and request details. |
+| 02-dns-analysis.png | DNS queries and responses. |
+| 03-tcp-handshake.png | TCP SYN, SYN-ACK, and ACK packets. |
+| 04-live-capture.png | Wireshark live traffic capture. |
 
-HTTPS
+## 9. Project Files
 
-Uses TLS encryption to protect transmitted data.
-
-Helps prevent unauthorized parties from reading sensitive information.
-
-Provides a more secure communication channel.
-
-Security Conclusion
-
-HTTPS is recommended for websites and applications that exchange sensitive information because it protects data during transmission.
-
-9. Security Observations
-
-During this practical experiment, the following observations were made:
-
-Wireshark can capture and inspect live network traffic.
-
-HTTP requests can expose readable information such as request headers.
-
-DNS queries reveal the domain names being requested.
-
-TCP uses a Three-Way Handshake before establishing a connection.
-
-Network packet analysis helps identify communication patterns and potential security weaknesses.
-
-10. Screenshots and Evidence
-
-The screenshots folder contains the following evidence:
-
-Screenshot
-
-Description
-
-01-http-traffic.png
-
-HTTP traffic and GET request analysis
-
-02-dns-analysis.png
-
-DNS queries and responses
-
-03-tcp-handshake.png
-
-TCP Three-Way Handshake
-
-04-live-capture.png
-
-Wireshark packet capture
-
-11. Project Files
-
-CyberSecurity-Beginner-Task8-Wireshark/
+```text
+CyberSecurity-Intermediate-Task8-Wireshark/
 │
 ├── README.md
 ├── wireshark_capture.pcap
+├── demo-video-link.txt
 │
 └── screenshots/
     ├── 01-http-traffic.png
     ├── 02-dns-analysis.png
     ├── 03-tcp-handshake.png
     └── 04-live-capture.png
+```
 
-12. Conclusion
+## Conclusion
 
 This task provided practical experience in capturing and analyzing network traffic using Wireshark.
 
-Through this experiment, I learned how to identify HTTP requests, analyze DNS queries and responses, and understand the TCP Three-Way Handshake.
+The experiment demonstrated how HTTP, DNS, and TCP protocols work, how to apply display filters, and why encryption is essential for secure network communication.
 
-I also explored the security risks of unencrypted HTTP traffic and the importance of HTTPS encryption in protecting network communications.
-
-Task Status: Completed
+**Task Status: Completed**
